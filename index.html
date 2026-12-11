@@ -373,6 +373,13 @@ html.motion .kicker.in::before{transform:scaleX(1)}
   border-bottom:1px solid var(--line-strong);transition:border-color .4s}
 .mail:hover{border-color:var(--gold)}
 .foot-hint{font-size:13px;color:var(--dim)}
+.foot-ig{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:14px 0 0}
+.ig{display:inline-flex;align-items:center;gap:.38em;font-family:var(--f-display);font-style:italic;font-size:clamp(20px,2.2vw,28px);color:var(--gold-hi);text-decoration:none;
+  border-bottom:1px solid var(--line-strong);transition:border-color .4s}
+.ig:hover{border-color:var(--gold)}
+.ig svg{flex:none;width:.8em;height:.8em;color:var(--gold)}
+.ig-arr{font-style:normal;font-size:.62em;color:var(--gold);transition:transform .6s var(--ease)}
+.ig:hover .ig-arr{transform:translate(2px,-2px)}
 .foot-giant{display:flex;justify-content:center;margin:clamp(60px,8vw,110px) 0 0}
 .foot-lux{font-size:clamp(116px,25vw,400px);margin:-.2em 0 -.14em}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
@@ -745,6 +752,7 @@ html.motion .kicker.in::before{transform:scaleX(1)}
     <p class="foot-k">(Contact)</p>
     <button class="foot-cta" type="button" data-copy-mail aria-label="Contact · 이메일 주소 복사">Contact <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="3.6" y="3.6" width="6.4" height="6.4" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 2H3a1 1 0 0 0-1 1v5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span></button>
     <p class="foot-mail"><span class="mail" id="mail" role="button" tabindex="0" data-copy-mail>n6248129@gmail.com</span><span class="foot-hint">누르면 이메일 주소가 복사돼요</span></p>
+    <p class="foot-ig"><a class="ig" href="https://www.instagram.com/jblack_treasury/" target="_blank" rel="noopener" aria-label="JBlack Treasury 인스타그램 @jblack_treasury (새 탭)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>@jblack_treasury<span class="ig-arr" aria-hidden="true">↗</span></a><span class="foot-hint">Instagram</span></p>
     <div class="foot-giant" aria-hidden="true"><span class="lux foot-lux" id="foot-giant"><span class="lux-depth">JBlack</span><span class="lux-face">JBlack</span><span class="lux-shine">JBlack</span></span></div>
     <div class="foot-bottom">
       <nav class="foot-links" aria-label="하단 메뉴">
@@ -2524,6 +2532,7 @@ void main(){
   /* contact: the signature writes itself in */
   gsap.from('.foot-cta', { yPercent: 36, opacity: 0, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
   gsap.from('.foot-mail', { y: 20, opacity: 0, duration: 1.6, ease: 'power3.out', delay: .2, scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
+  gsap.from('.foot-ig', { y: 20, opacity: 0, duration: 1.6, ease: 'power3.out', delay: .32, scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
   gsap.fromTo('#foot-giant', { clipPath: 'inset(-25% 100% -25% -10%)' }, { clipPath: 'inset(-25% -10% -25% -10%)', ease: 'none',
     scrollTrigger: { trigger: '.foot', start: 'top 70%', end: 'bottom bottom', scrub: 1 } });
 
